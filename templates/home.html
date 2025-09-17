@@ -1,0 +1,166 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Graphique financier" class="hero-image">
+    <div class="hero-overlay"></div>
+    <div class="hero-content" data-aos="fade-up">
+        <h1 class="hero-title">{{ t('home_title')|safe }}</h1>
+        <p class="hero-text">{{ t('home_subtitle') }}</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('services') }}" class="btn btn-primary btn-lg">{{ t('home_services_btn') }}</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline btn-lg ml-4">{{ t('home_contact_btn') }}</a>
+        </div>
+    </div>
+    <div class="scroll-down">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section" id="features">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>{{ t('home_why_title') }}</h2>
+            <p>{{ t('home_why_subtitle') }}</p>
+        </div>
+
+        <div class="grid grid-3">
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="card-title">{{ t('home_analysis_title') }}</h3>
+                    <p class="card-text">{{ t('home_analysis_text') }}</p>
+                </div>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="card-title">{{ t('home_optimization_title') }}</h3>
+                    <p class="card-text">{{ t('home_optimization_text') }}</p>
+                </div>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3 class="card-title">{{ t('home_management_title') }}</h3>
+                    <p class="card-text">{{ t('home_management_text') }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section *
+<section class="section section-gray">
+    <div class="container">
+        <div class="grid grid-4">
+            <div class="stats-container" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat">
+                    <div class="stat-number">X</div>
+                    <div class="stat-label">Années d'Expérience</div>
+                </div>
+            </div>
+            <div class="stats-container" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat">
+                    <div class="stat-number">250+</div>
+                    <div class="stat-label">Clients Satisfaits</div>
+                </div>
+            </div>
+            <div class="stats-container" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat">
+                    <div class="stat-number">850M$</div>
+                    <div class="stat-label">Actifs Gérés</div>
+                </div>
+            </div>
+            <div class="stats-container" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Fidélisation Clients</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+
+<!-- Testimonials Section 
+<section class="section">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Ce Que Disent Nos Clients</h2>
+        </div>
+        
+        <div class="grid grid-3">
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-body">
+                    <div class="testimonial">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Leurs services de conseil financier nous ont aidés à naviguer dans un processus complexe de fusion et acquisition. Un service vraiment exceptionnel."</p>
+                        <div class="testimonial-author">Sarah Johnson</div>
+                        <div class="testimonial-position">PDG, Tech Innovations</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-body">
+                    <div class="testimonial">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"La planification fiscale stratégique de FinancExpress a permis à notre entreprise d'économiser des milliers de dollars tout en assurant la conformité."</p>
+                        <div class="testimonial-author">Michel Chen</div>
+                        <div class="testimonial-position">Propriétaire, Chen Enterprises</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-body">
+                    <div class="testimonial">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Leur équipe a une approche fantastique pour équilibrer la croissance et la gestion des risques. Notre portefeuille n'a jamais été aussi performant."</p>
+                        <div class="testimonial-author">Émilie Rodriguez</div>
+                        <div class="testimonial-position">Directrice, Global Ventures</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+
+<!-- CTA Section -->
+<section class="section section-primary">
+    <div class="container text-center" data-aos="fade-up">
+        <h2 class="mb-4">{{ t('home_cta_title') }}</h2>
+        <p class="mb-6">{{ t('home_cta_text') }}</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-secondary btn-lg">{{ t('home_cta_btn') }}</a>
+    </div>
+</section>
+{% endblock %}

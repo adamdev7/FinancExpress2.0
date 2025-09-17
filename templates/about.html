@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}À Propos | FinancExpress{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" style="min-height: 70vh;">
+    <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="À propos background" class="hero-image">
+    <div class="hero-overlay"></div>
+    <div class="hero-content" data-aos="fade-up">
+        <h1 class="hero-title">{{ t('about_title') }}</h1>
+        <p class="hero-text">{{ t('about_subtitle') }}</p>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section">
+    <div class="container">
+        <div class="grid grid-2">
+            <div data-aos="fade-right">
+                <h2 class="mb-4">{{ t('about_mission_title') }}</h2>
+                <p class="mb-4">{{ t('about_mission_text1') }}</p>
+                <p>{{ t('about_mission_text2') }}</p>
+            </div>
+            <div data-aos="fade-left" class="flex justify-center items-center">
+                <img src="{{ url_for('static', filename='images/Logo.png') }}" alt="FinancExpress Logo" class="card-img max-w-md">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Details Section -->
+<section class="section section-gray">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>{{ t('about_activities_title') }}</h2>
+            <p>{{ t('about_activities_subtitle') }}</p>
+        </div>
+
+        <div class="grid grid-3">
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="card-title">{{ t('about_accounting_title') }}</h3>
+                    <p class="card-text">{{ t('about_accounting_text') }}</p>
+                </div>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="card-title">{{ t('about_financing_title') }}</h3>
+                    <p class="card-text">{{ t('about_financing_text') }}</p>
+                </div>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="card-title">{{ t('about_audit_title') }}</h3>
+                    <p class="card-text">{{ t('about_audit_text') }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section section-primary">
+    <div class="container text-center" data-aos="fade-up">
+        <h2 class="mb-4">{{ t('about_cta_title') }}</h2>
+        <p class="mb-6">{{ t('about_cta_text') }}</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-secondary btn-lg">{{ t('about_cta_btn') }}</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,213 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contactez-nous | FinancExpress{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" style="min-height: 70vh;">
+    <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Image de contact" class="hero-image">
+    <div class="hero-overlay"></div>
+    <div class="hero-content" data-aos="fade-up">
+        <h1 class="hero-title">{{ t('contact_title') }}</h1>
+        <p class="hero-text">{{ t('contact_subtitle') }}</p>
+    </div>
+</section>
+
+<!-- Contact Info Section -->
+<section class="section">
+    <div class="container">
+        <div class="grid grid-2">
+            <div data-aos="fade-right">
+                <h2 class="mb-5">{{ t('contact_take_contact') }}</h2>
+                
+                <div class="contact-item mb-4">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3 class="mb-2">{{ t('contact_office') }}</h3>
+                        <p>123 District Financier<br>Québec, QC G1V 2M2</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item mb-4">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h3 class="mb-2">{{ t('contact_phone') }}</h3>
+                        <p>+1 (514) 963-5212</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item mb-4">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3 class="mb-2">{{ t('contact_email') }}</h3>
+                        <p>Mounsif.Eljabri@financexpress.ca</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item mb-4">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3 class="mb-2">{{ t('contact_hours') }}</h3>
+                        <p>{{ t('contact_hours_text')|safe }}</p>
+                    </div>
+                </div>
+                
+                <div class="social-links mt-5">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div data-aos="fade-left">
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="mb-4">{{ t('contact_send_message') }}</h2>
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name" class="form-label">{{ t('contact_name') }}</label>
+                                <input type="text" id="name" name="name" class="form-control" required>
+                                <div id="name-error" class="form-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">{{ t('contact_email_field') }}</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                                <div id="email-error" class="form-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone" class="form-label">{{ t('contact_phone_field') }}</label>
+                                <input type="tel" id="phone" name="phone" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject" class="form-label">{{ t('contact_subject') }}</label>
+                                <select id="subject" name="subject" class="form-select">
+                                    <option value="General Inquiry">{{ t('contact_subject_general') }}</option>
+                                    <option value="Tax Services">{{ t('contact_subject_tax') }}</option>
+                                    <option value="Accounting Services">{{ t('contact_subject_accounting') }}</option>
+                                    <option value="Financial Planning">{{ t('contact_subject_planning') }}</option>
+                                    <option value="Business Advisory">{{ t('contact_subject_advisory') }}</option>
+                                    <option value="Audit & Assurance">{{ t('contact_subject_audit') }}</option>
+                                    <option value="Wealth Management">{{ t('contact_subject_wealth') }}</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message" class="form-label">{{ t('contact_message') }}</label>
+                                <textarea id="message" name="message" class="form-control form-textarea" required></textarea>
+                                <div id="message-error" class="form-error"></div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-full">{{ t('contact_send_btn') }}</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="section section-gray">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>{{ t('contact_location_title') }}</h2>
+        </div>
+        
+        <div data-aos="fade-up">
+            <div class="card">
+                <div style="width: 100%; height: 400px; background-color: #e5e5e5; display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-map-marker-alt" style="font-size: 3rem; color: #2563eb; margin-bottom: 1rem;"></i>
+                        <h3>Bureau FinancExpress</h3>
+                        <p>123 District Financier, Québec, QC G1V 2M2</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>{{ t('contact_faq_title') }}</h2>
+            <p>{{ t('contact_faq_subtitle') }}</p>
+        </div>
+        
+        <div class="grid grid-2" data-aos="fade-up">
+            <div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>{{ t('faq_q1') }}</h3>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-content">
+                        <p>{{ t('faq_a1') }}</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>{{ t('faq_q2') }}</h3>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-content">
+                        <p>{{ t('faq_a2') }}</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>{{ t('faq_q3') }}</h3>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-content">
+                        <p>{{ t('faq_a3') }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>{{ t('faq_q4') }}</h3>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-content">
+                        <p>{{ t('faq_a4') }}</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>{{ t('faq_q5') }}</h3>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-content">
+                        <p>{{ t('faq_a5') }}</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>{{ t('faq_q6') }}</h3>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-content">
+                        <p>{{ t('faq_a6') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Toast container for notifications -->
+<div class="toast-container"></div>
+{% endblock %}

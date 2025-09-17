@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>{% block title %}FinancExpress | Professional Accounting Services{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <!-- Base CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="intro-animation">
+        <img src="{{ url_for('static', filename='images/Logo.png') }}" alt="FinancExpress Logo" class="intro-logo">
+    </div>
+    <header id="main-header" class="fixed w-full z-50 transition-all duration-300">
+        <nav id="main-nav" class="transition-all duration-300">
+            <div class="container">
+                <div class="flex-between">
+                    <!-- Logo -->
+                    <div class="logo">
+                        <a href="{{ url_for('home') }}" class="logo-link">
+                            <img src="{{ url_for('static', filename='images/Logo.png') }}" alt="FinancExpress Logo" class="logo-img">
+                            <span>FinancExpress</span>
+                        </a>
+                    </div>
+
+                    <!-- Desktop Menu -->
+                    <div class="desktop-menu">
+                        <!-- Language Switcher -->
+                        <div class="language-switcher">
+                            <div class="lang-globe-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <a href="{{ url_for('set_language', language='fr') }}" class="lang-link {% if current_lang == 'fr' %}active{% endif %}">FR</a>
+                            <span class="lang-separator">|</span>
+                            <a href="{{ url_for('set_language', language='en') }}" class="lang-link {% if current_lang == 'en' %}active{% endif %}">EN</a>
+                        </div>
+                        
+                        <a href="{{ url_for('home') }}" class="nav-link {% if request.path == url_for('home') %}active{% endif %}">{{ t('nav_home') }}</a>
+                        <a href="{{ url_for('services') }}" class="nav-link {% if request.path == url_for('services') %}active{% endif %}">{{ t('nav_services') }}</a>
+                        <a href="{{ url_for('about') }}" class="nav-link {% if request.path == url_for('about') %}active{% endif %}">{{ t('nav_about') }}</a>
+                        <a href="{{ url_for('contact') }}" class="nav-link {% if request.path == url_for('contact') %}active{% endif %}">{{ t('nav_contact') }}</a>
+                        
+                        <a href="{{ url_for('contact') }}" class="btn btn-primary ml-8">{{ t('nav_start') }}</a>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <div class="mobile-menu-btn">
+                        <button type="button" id="mobile-toggle">
+                            <span class="sr-only">Open main menu</span>
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden">
+                <div class="container py-3">
+                    <a href="{{ url_for('home') }}" class="mobile-link">{{ t('nav_home') }}</a>
+                    <a href="{{ url_for('services') }}" class="mobile-link">{{ t('nav_services') }}</a>
+                    <a href="{{ url_for('about') }}" class="mobile-link">{{ t('nav_about') }}</a>
+                    <a href="{{ url_for('contact') }}" class="mobile-link">{{ t('nav_contact') }}</a>
+                    
+                    <!-- Mobile Language Switcher -->
+                    <div class="mobile-language-switcher">
+                        <div class="mobile-lang-header">
+                            <i class="fas fa-globe"></i>
+                            <span>Langue / Language</span>
+                        </div>
+                        <a href="{{ url_for('set_language', language='fr') }}" class="mobile-lang-link {% if current_lang == 'fr' %}active{% endif %}">
+                            <i class="fas fa-flag"></i>
+                            Français
+                        </a>
+                        <a href="{{ url_for('set_language', language='en') }}" class="mobile-lang-link {% if current_lang == 'en' %}active{% endif %}">
+                            <i class="fas fa-flag"></i>
+                            English
+                        </a>
+                    </div>
+                    
+                    <a href="{{ url_for('contact') }}" class="mobile-link primary">{{ t('nav_start') }}</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-dark text-white">
+        <div class="container py-12">
+            <div class="footer-grid">
+                <!-- Company Info -->
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="{{ url_for('static', filename='images/Logo.png') }}" alt="FinancExpress Logo" class="footer-logo-img">
+                        <h3 class="footer-title">FinancExpress</h3>
+                    </div>
+                    <p class="footer-text mb-4">
+                        {{ t('footer_description') }}
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div class="footer-col">
+                    <h3 class="footer-subtitle">{{ t('footer_services') }}</h3>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('services') }}">{{ t('service1_title') }}</a></li>
+                        <li><a href="{{ url_for('services') }}">{{ t('service2_title') }}</a></li>
+                        <li><a href="{{ url_for('services') }}">{{ t('service3_title') }}</a></li>
+                    </ul>
+                </div>
+
+                <!-- Navigation -->
+                <div class="footer-col">
+                    <h3 class="footer-subtitle">{{ t('footer_navigation') }}</h3>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('home') }}">{{ t('nav_home') }}</a></li>
+                        <li><a href="{{ url_for('services') }}">{{ t('nav_services') }}</a></li>
+                        <li><a href="{{ url_for('about') }}">{{ t('nav_about') }}</a></li>
+                        <li><a href="{{ url_for('contact') }}">{{ t('nav_contact') }}</a></li>
+                        <li><a href="{{ url_for('privacy') }}">{{ t('footer_privacy') }}</a></li>
+                        <li><a href="{{ url_for('terms') }}">{{ t('footer_terms') }}</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-col">
+                    <h3 class="footer-subtitle">{{ t('footer_contact_us') }}</h3>
+                    <ul class="contact-list">
+                        <li class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Québec, Canada</span>
+                        </li>
+                        <li class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+1 (514) 963-5212</span>
+                        </li>
+                        <li class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>Mounsif.Eljabri@financexpress.ca</span>
+                        </li>
+                        <li class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Lun-Ven: 9h-18h</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; <span id="current-year"></span> FinancExpress. {{ t('footer_copyright') }}</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent -->
+    <div id="cookie-consent" class="cookie-banner hidden">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <i class="fas fa-cookie-bite cookie-icon"></i>
+                <p>
+                    Nous utilisons des cookies pour améliorer votre expérience sur notre site. En continuant votre navigation, vous acceptez notre 
+                    <a href="{{ url_for('privacy') }}" class="cookie-link">politique de confidentialité</a> et nos 
+                    <a href="{{ url_for('terms') }}" class="cookie-link">conditions d'utilisation</a>.
+                </p>
+            </div>
+            <div class="cookie-buttons">
+                <button id="accept-cookies" class="btn btn-primary btn-cookie">Accepter</button>
+                <button id="reject-cookies" class="btn btn-outline btn-cookie">Refuser</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Javascript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Cookie Consent Management
+        function setCookie(name, value, days) {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "") + expires + "; path=/";
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for(let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        // Show cookie banner if consent not given
+        if (!getCookie('cookie-consent')) {
+            document.getElementById('cookie-consent').classList.remove('hidden');
+        }
+
+        document.getElementById('accept-cookies').addEventListener('click', function() {
+            setCookie('cookie-consent', 'accepted', 365);
+            document.getElementById('cookie-consent').classList.add('hidden');
+        });
+
+        document.getElementById('reject-cookies').addEventListener('click', function() {
+            setCookie('cookie-consent', 'rejected', 365);
+            document.getElementById('cookie-consent').classList.add('hidden');
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

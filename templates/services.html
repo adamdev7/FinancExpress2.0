@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block title %}Nos Services | FinancExpress{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" style="min-height: 70vh;">
+    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Services background" class="hero-image">
+    <div class="hero-overlay"></div>
+    <div class="hero-content" data-aos="fade-up">
+        <h1 class="hero-title">{{ t('services_title') }}</h1>
+        <p class="hero-text">{{ t('services_subtitle') }}</p>
+    </div>
+</section>
+
+<!-- Main Services Section -->
+<section class="section">
+    <div class="container">
+        <div class="service-grid">
+            <!-- Service 1 -->
+            <div class="service-block" data-aos="fade-up">
+                <div class="service-toggle" onclick="toggleService(this)">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Tenue de Livres">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-header">
+                            <div class="card-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h3>{{ t('service1_title') }}</h3>
+                            <div class="toggle-icon">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-details">
+                    <div class="service-content">
+                        <p>{{ t('service1_description') }}</p>
+                        <div class="service-features">
+                            <div class="feature-group">
+                                <h4><i class="fas fa-check-circle"></i> {{ t('service1_includes') }}</h4>
+                                <ul>
+                                    <li>{{ t('service1_feature1') }}</li>
+                                    <li>{{ t('service1_feature2') }}</li>
+                                    <li>{{ t('service1_feature3') }}</li>
+                                    <li>{{ t('service1_feature4') }}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-block" data-aos="fade-up">
+                <div class="service-toggle" onclick="toggleService(this)">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1591696205602-2f950c417cb9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Accompagnement au Financement">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-header">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>{{ t('service2_title') }}</h3>
+                            <div class="toggle-icon">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-details">
+                    <div class="service-content">
+                        <div class="service-features">
+                            <div class="feature-group step-accordion">
+                                <div class="step-header" onclick="toggleStep(this)">
+                                    <h4><i'></i>{{ t('service2_step1_title') }}</h4>
+                                    <div class="step-toggle-icon">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="step-content">
+                                    <ul>
+                                        <li>{{ t('service2_step1_feature1') }}</li>
+                                        <li>{{ t('service2_step1_feature2') }}</li>
+                                        <li>{{ t('service2_step1_feature3') }}</li>
+                                        <li>{{ t('service2_step1_feature4') }}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="feature-group step-accordion">
+                                <div class="step-header" onclick="toggleStep(this)">
+                                    <h4><i'></i>{{ t('service2_step2_title') }}</h4>
+                                    <div class="step-toggle-icon">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="step-content">
+                                    <ul>
+                                        <li>{{ t('service2_step2_feature1') }}</li>
+                                        <li>{{ t('service2_step2_feature2') }}</li>
+                                        <li>{{ t('service2_step2_feature3') }}</li>
+                                        <li>{{ t('service2_step2_feature4') }}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="feature-group step-accordion">
+                                <div class="step-header" onclick="toggleStep(this)">
+                                    <h4><i'></i>{{ t('service2_step3_title') }}</h4>
+                                    <div class="step-toggle-icon">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="step-content">
+                                    <ul>
+                                        <li>{{ t('service2_step3_feature1') }}</li>
+                                        <li>{{ t('service2_step3_feature2') }}</li>
+                                        <li>{{ t('service2_step3_feature3') }}</li>
+                                        <li>{{ t('service2_step3_feature4') }}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="feature-group step-accordion">
+                                <div class="step-header" onclick="toggleStep(this)">
+                                    <h4><i'></i>{{ t('service2_step4_title') }}</h4>
+                                    <div class="step-toggle-icon">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="step-content">
+                                    <ul>
+                                        <li>{{ t('service2_step4_feature1') }}</li>
+                                        <li>{{ t('service2_step4_feature2') }}</li>
+                                        <li>{{ t('service2_step4_feature3') }}</li>
+                                        <li>{{ t('service2_step4_feature4') }}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="feature-group step-accordion">
+                                <div class="step-header" onclick="toggleStep(this)">
+                                    <h4><i'></i>{{ t('service2_step5_title') }}</h4>
+                                    <div class="step-toggle-icon">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="step-content">
+                                    <ul>
+                                        <li>{{ t('service2_step5_feature1') }}</li>
+                                        <li>{{ t('service2_step5_feature2') }}</li>
+                                        <li>{{ t('service2_step5_feature3') }}</li>
+                                        <li>{{ t('service2_step5_feature4') }}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-block" data-aos="fade-up">
+                <div class="service-toggle" onclick="toggleService(this)">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Missions de Compilation">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-header">
+                            <div class="card-icon">
+                                <i class="fas fa-search-dollar"></i>
+                            </div>
+                            <h3>{{ t('service3_title') }}</h3>
+                            <div class="toggle-icon">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-details">
+                    <div class="service-content">
+                        <p>{{ t('service3_description') }}</p>
+                        <div class="service-features">
+                            <div class="feature-group">
+                                <h4><i class="fas fa-check-circle"></i> {{ t('service3_includes') }}</h4>
+                                <ul>
+                                    <li>{{ t('service3_feature1') }}</li>
+                                    <li>{{ t('service3_feature2') }}</li>
+                                    <li>{{ t('service3_feature3') }}</li>
+                                    <li>{{ t('service3_feature4') }}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section section-primary">
+    <div class="container text-center" data-aos="fade-up">
+        <h2 class="mb-4">{{ t('services_cta_title') }}</h2>
+        <p class="mb-6">{{ t('services_cta_text') }}</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-secondary btn-lg">{{ t('services_cta_btn') }}</a>
+    </div>
+</section>
+{% endblock %}
